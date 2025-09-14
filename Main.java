@@ -22,9 +22,29 @@ public class Main {
 		RevisedHistoricalEvent tulsaMassacre = new RevisedHistoricalEvent(tulsaDescription, tulsaDay,
 			tulsaRevised, tulsaCitation);
 		
-		System.out.println("\n====================================================");
-		System.out.println("REVISED HISTORICAL EVENT EXAMPLE:");
-		System.out.println("====================================================");
 		tulsaMassacre.teach();
+
+		System.out.println("\nDoes Tulsa Riot equal Tulsa Massacre? " + tulsaRiot.equals(tulsaMassacre));
+
+		// STEP 3:
+
+		String parksDescription = "In 1955, Rosa Parks refused to give up her bus seat to a white passenger and was arrested. This small act of defiance sparked a protest.";
+		Date parksDay = new Date("December", 1, 1955);
+		HistoricalEvent parksEvent = new HistoricalEvent(parksDescription, parksDay);
+
+		System.out.println("\n====================================================");
+        System.out.println("HISTORICAL EVENT EXAMPLE (ROSA PARKS):");
+		System.out.println("====================================================");
+		System.out.println(parksEvent);
+
+		String parksRevised = "Rosa Parks was not simply 'too tired.' She was a longtime NAACP secretary and trained civil rights activist. Her refusal to give up her seat on December 1, 1955, in Montgomery, Alabama, was a deliberate act of resistance against segregation. Her arrest helped galvanize the Black community, leading to the Montgomery Bus Boycott—a 381-day, highly organized, mass protest led by local leaders, including a young Martin Luther King Jr. The boycott resulted in a Supreme Court ruling that declared segregation on public buses unconstitutional, marking a significant victory in the Civil Rights Movement.";
+		String parksCitation = "https://npg.si.edu/blog/tired-giving";
+
+		RevisedHistoricalEvent parksRevisedEvent = new RevisedHistoricalEvent(parksDescription, parksDay,
+				parksRevised, parksCitation);
+			
+		
+		parksRevisedEvent.teach();
+
 	}
 }
