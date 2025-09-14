@@ -1,10 +1,9 @@
 /**
- * HistoricalEvent.java - HistoricalEvent class represents a historical event with a short description and the date it occurred
- * (Composition with Date).
+ * HistoricalEvent.java - Model class representing a historical event with a short description and the date it occurred (composition with Date)
  * 
  * Class invariant:
- * description is never null (but can be empty String).
- * eventDay is always stored as a valid Date object on setters/getters to protect encapsulation.
+ * - description is never null (but can be empty String).
+ * - eventDay is always stored as a valid Date object; setters/getters use deep copies to ensure protect encaspulation.
  * 
  * @author Janelle Yambao <janelleyambao@gmail.com>
  * @version 1.0
@@ -52,11 +51,11 @@ public class HistoricalEvent {
      /**
       * Full constructor sets HistoricalEvent object to parameter values if valid, otherwise outputs error message and exits program
       * 
-      * @param description String description of the historical event
-      * @param eventDay    Date object representing the date of the historical event
+      * @param description short text for the historical event
+      * @param eventDay    date of the historical event
       */
      public HistoricalEvent(String description, Date eventDay) {
-          super();
+          super(); //Remember this calls Object's constructor
           if (!this.setAll(description, eventDay)) {
                System.out.println("Exiting program...");
                System.exit(0);
@@ -84,7 +83,7 @@ public class HistoricalEvent {
       * Sets the description for this HistoricalEvent. If the given description is
       * null, the description is set to the default description (an empty string).
       * 
-      * @param description String description of the historical event
+      * @param description short text for the historical event
       * @return always true
       */
      public boolean setDescription(String description) {
@@ -93,10 +92,11 @@ public class HistoricalEvent {
      }
 
      /**
-      * Sets the date of the historical event if valid, otherwise leaves object unchanged
+      * Sets the date of the historical event. If eventDay is null, the field is unchanghed and the method returns false.
+      * Otherwise, stores a deep copy and returns true.
       * 
-      * @param eventDay Date object representing the date of the historical event
-      * @return true if eventDay is valid and instance variable set, false otherwise
+      * @param eventDay date of the historical event
+      * @return true if set, otherwise false if null is passed
       */
      public boolean setEventDay(Date eventDay) {
           if (eventDay == null) {
@@ -108,20 +108,19 @@ public class HistoricalEvent {
      }
 
      /**
-      * Sets all instance variables if valid, otherwise leaves object unchanged
+      * Sets all instance variables if valid, otherwise leaves object unchanged and returns false when eventDay is null
       * 
-      * @param description String description of the historical event
-      * @param eventDay    Date object representing the date of the historical event
+      * @param description short text for the historical event
+      * @param eventDay    date of the historical event
       * @return true if all parameters are valid and instance variables set, false otherwise
      */
      public boolean setAll(String description, Date eventDay) {
-          if (!this.setDescription(description)) {
+          if (eventDay == null) {
                return false;
-          } else if (!this.setEventDay(eventDay)) {
-               return false;
-          } else {
-               return true;
           }
+          this.setDescription(description);
+          this.eventDay = new Date(eventDay); //This is already deep copying directly, otherwise we'd have to call setEventDay
+          return true;
      }
 
      /********** GETTERS / ACCESSOR METHODS **********/
@@ -141,19 +140,19 @@ public class HistoricalEvent {
       * @return date of the historical event
       */
      public Date getEventDay() {
-          return new Date(this.eventDay); //Compared to how line 140 is written, Line 149 will ensure deepy copying
+          return new Date(this.eventDay); //Compared to how line 134 is written, Line 143 will ensure deep copying
      }
 
      /********** OTHER REQUIRED METHODS **********/
 
      /**
-      * String of all instance variables
+      * String of all instance variables. Returns a single-line summary: "On M/D/YYYY: description"
       * 
-      * @return String of all instance variables
+      * @return formatted String with date and description
       */
      @Override
      public String toString() {
-          return "On " + eventDay.toString() + ": " + description; // By writing just ``eventDay`` it would be outputted as a memory address
+          return "On " + eventDay.toString() + ": " + description; //By writing just ``eventDay`` it would be outputted as a memory address
      }
 
      
@@ -188,7 +187,4 @@ public class HistoricalEvent {
      }
 }
 
-/********** VALIDITY METHODS **********/
-
-/********** HELPER METHODS **********/
 
