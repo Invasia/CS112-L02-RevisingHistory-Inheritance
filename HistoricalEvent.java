@@ -1,15 +1,12 @@
 /**
- * REVISE ACCORDING TO HISTORICALEVENT
- * 
- * HistoricalEvent.java - HistoricalEvent class represents //finish
+ * HistoricalEvent.java - HistoricalEvent class represents a historical event with a short description and the date it occurred
+ * (Composition with Date).
  * 
  * Class invariant:
- * Although validity is checked, it is deffined as generally valid individual
- * parts. Month: spelled correctly or 1-12. Day: 1-31. Year: 4 digits (1000-9999).
- * February 31st would be allowed, this kind of validity is defined and allowed to
- * keep the solution simple (but can definitely be upgraded later)!
+ * description is never null (but can be empty String).
+ * eventDay is always stored as a valid Date object on setters/getters to protect encapsulation.
  * 
- * @author Nery Chapeton-Lamas <nery@miracosta.edu>
+ * @author Janelle Yambao <janelleyambao@gmail.com>
  * @version 1.0
  */
 
@@ -35,91 +32,163 @@
  * -------------------------------------------------------
  */
 
-public class HistoricalEvent
-{
-    /********** CONSTANTS *********/
+public class HistoricalEvent {
+     /********** CONSTANTS *********/
+     public static final String DEFAULT_DESCRIPTION = "";
 
-    /********** INSTANCE VARIABLES **********/
-    private String description;
-    private Date eventDay;
+     /********** INSTANCE VARIABLES **********/
+     private String description;
+     private Date eventDay;
 
-    /********** CONSTRUCTORS **********/
-    /**
-     * Default constructor sets HistoricalEvent object to default values
+     /********** CONSTRUCTORS **********/
+     
+     /**
+      * Default constructor sets HistoricalEvent object to default values
+      */
+     public HistoricalEvent() {
+          this(DEFAULT_DESCRIPTION, new Date());
+     }
+
+     /**
+      * Full constructor sets HistoricalEvent object to parameter values if valid, otherwise outputs error message and exits program
+      * 
+      * @param description String description of the historical event
+      * @param eventDay    Date object representing the date of the historical event
+      */
+     public HistoricalEvent(String description, Date eventDay) {
+          super();
+          if (!this.setAll(description, eventDay)) {
+               System.out.println("Exiting program...");
+               System.exit(0);
+          }
+     }
+
+     /**
+      * Copy constructor creates a new HistoricalEvent object as a copy of the provided original object
+      * 
+      * @param original HistoricalEvent object to be copied
+      */
+     public HistoricalEvent(HistoricalEvent original) {
+          if (original != null) {
+               this.setAll(original.description, original.eventDay);
+          } else {
+               System.out.println("ERROR: null HistoricalEvent object.");
+               System.out.println("Exiting program...");
+               System.exit(0);
+          }
+     }
+
+     /********** SETTERS / MUTATORS **********/
+
+     /**
+      * Sets the description for this HistoricalEvent. If the given description is
+      * null, the description is set to the default description (an empty string).
+      * 
+      * @param description String description of the historical event
+      * @return always true
+      */
+     public boolean setDescription(String description) {
+          this.description = (description == null) ? DEFAULT_DESCRIPTION : description; // Conditional operator: condition ? true_statements : false_statement;
+          return true;
+     }
+
+     /**
+      * Sets the date of the historical event if valid, otherwise leaves object unchanged
+      * 
+      * @param eventDay Date object representing the date of the historical event
+      * @return true if eventDay is valid and instance variable set, false otherwise
+      */
+     public boolean setEventDay(Date eventDay) {
+          if (eventDay == null) {
+               return false;
+          } else {
+               this.eventDay = new Date(eventDay);
+               return true;
+          }
+     }
+
+     /**
+      * Sets all instance variables if valid, otherwise leaves object unchanged
+      * 
+      * @param description String description of the historical event
+      * @param eventDay    Date object representing the date of the historical event
+      * @return true if all parameters are valid and instance variables set, false otherwise
      */
-    public HistoricalEvent() {
-        this(); //"The Fall of the Berlin Wall", new Date("November", 9, 1989) ???
-        //What to put in here...
-    }
-    /**
-     * Full constructor sets HistoricalEvent object to parameter values if valid, otherwise
-     * outputs error message and exits program.
-     * 
-     * @param description String description of the historical event
-     * @param eventDay Date object representing the date of the historical event
-     */
-    public HistoricalEvent(String description, Date eventDay) {
-        if(!this.setAll(description, eventDay)) {
-            System.out.println("Exiting program...");
-            System.exit(0);
-        }
+     public boolean setAll(String description, Date eventDay) {
+          if (!this.setDescription(description)) {
+               return false;
+          } else if (!this.setEventDay(eventDay)) {
+               return false;
+          } else {
+               return true;
+          }
+     }
 
-    }
+     /********** GETTERS / ACCESSOR METHODS **********/
 
-    /**
-     * Copy constructor creates a new HistoricalEvent object as a copy of the
-     * provided original object.
-     * 
-     * @param original HistoricalEvent object to be copied
-     */
-    public HistoricalEvent(HistoricalEvent original) {
-        if (original != null) {
-            this.setAll(original.description, original.eventDay);
-        } else {
-            System.out.println("ERROR: null HistoricalEvent object.");
-            System.out.println("Exiting program...");
-            System.exit(0);
-        }
-    }
+     /**
+      * Access the description of the historical event
+      * 
+      * @return description of the historical event
+      */
+     public String getDescription() {
+          return this.description;
+     }
 
+     /**
+      * Access the date of the historical event
+      * 
+      * @return date of the historical event
+      */
+     public Date getEventDay() {
+          return new Date(this.eventDay); //Compared to how line 140 is written, Line 149 will ensure deepy copying
+     }
 
-    /********** SETTERS / MUTATORS **********/
-    
-    public boolean setDescription() {
-        //TODO: finish setDescription()
-    }
+     /********** OTHER REQUIRED METHODS **********/
 
-    public boolean setEventDay() {
-        //TODO: finish setEventDay()
-    }
+     /**
+      * String of all instance variables
+      * 
+      * @return String of all instance variables
+      */
+     @Override
+     public String toString() {
+          return "On " + eventDay.toString() + ": " + description; // By writing just ``eventDay`` it would be outputted as a memory address
+     }
 
-    public boolean setAll() {
-        //TODO: finish setAll()
-    }
+     
+     /**
+      * Checks if this HistoricalEvent is equal to another object. Two HistoricalEvent
+      * objects are considered equal if their descriptions and eventDays are equal.
+      * 
+      * @param other Object to be compared with this HistoricalEvent
+      * @return true if the two HistoricalEvent objects are equal, false otherwise
+      */
+     @Override
+     public boolean equals(Object other) {
 
-    /********** GETTERS / ACCESSOR METHODS **********/
+          /**
+           * UNDERSTANDING:
+           * equals must accept Object (not HistoricalEvent) because the override
+           * comes from java.lang.Object. Collections (e.g., ArrayList.contains)
+           * only call equals(Object). We check the type, then cast and compare.
+           */
 
-    public String getDescription() {
-        return this.description;
-    }
+          //Understanding: If the object I was given is ``null`` OR it’s not even a ``HistoricalEvent``, then these two things can’t be equal. Return ``false`` right away
+          if(other == null || !(other instanceof HistoricalEvent)) {
+               return false;
+               
+          }
 
-    public Date getEventDay() {
-        return this.eventDay;
-    }
+          //Understanding: Since I already checked that other really is a HistoricalEvent, it’s safe to treat it as one. I cast it so I can access its fields.”
+          HistoricalEvent otherEvent = (HistoricalEvent) other;
 
+          return this.description.equals(otherEvent.description) && this.eventDay.equals(otherEvent.eventDay);
 
-    /********** OTHER REQUIRED METHODS **********/
-
-    public String toString() {
-        //TODO: finish toString()
-    }
-
-    public boolean equals(HistoricalEvent other) {
-        //TODO: finish equals()
-    }
-
-    /********** VALIDITY METHODS **********/
-
-    /********** HELPER METHODS **********/
-    
+     }
 }
+
+/********** VALIDITY METHODS **********/
+
+/********** HELPER METHODS **********/
+
